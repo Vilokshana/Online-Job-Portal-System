@@ -15,7 +15,7 @@ import com.jobportal.dao.DBConnection;
 
 public class LoginServlet extends HttpServlet {
 
-    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+    protected void doPost(HttpServletRequest req,  HttpServletResponse res)
             throws ServletException, IOException {
 
         String email = req.getParameter("email");

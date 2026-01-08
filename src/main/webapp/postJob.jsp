@@ -41,6 +41,22 @@
             <textarea name="description" required></textarea>
         </div>
 
+        <!-- ✅ NEW FIELDS -->
+        <div class="form-group">
+            <label>Last Date to Apply</label>
+            <input type="date" name="lastDate" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Email</label>
+            <input type="email" name="contactEmail" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Phone</label>
+            <input type="text" name="contactPhone" pattern="[0-9]{10}" required>
+        </div>
+
         <button type="submit" class="btn">Post Job</button>
     </form>
 

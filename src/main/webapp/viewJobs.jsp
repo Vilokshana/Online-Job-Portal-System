@@ -1,6 +1,11 @@
 <%@ page import="java.util.List" %>
 <%@ page import="com.jobportal.model.Job" %>
 
+<%
+    String role = (String) session.getAttribute("role");
+    String loggedUser = (String) session.getAttribute("userEmail");
+%>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -19,10 +24,17 @@
                 <th>Company</th>
                 <th>Location</th>
                 <th>Description</th>
+                <th>Last Date</th>
+                <th>Contact Email</th>
+                <th>Contact Phone</th>
+
+                <% if ("employer".equals(role)) { %>
+                    <th>Action</th>
+                <% } %>
             </tr>
         </thead>
-        <tbody>
 
+        <tbody>
         <%
             List<Job> jobs = (List<Job>) request.getAttribute("jobs");
 
@@ -34,20 +46,29 @@
                 <td><%= job.getCompany() %></td>
                 <td><%= job.getLocation() %></td>
                 <td><%= job.getDescription() %></td>
+                <td><%= job.getLastDate() %></td>
+                <td><%= job.getContactEmail() %></td>
+                <td><%= job.getContactPhone() %></td>
+
+                <%-- ✅ EDIT ONLY IF JOB OWNER --%>
+                <% if ("employer".equals(role) && loggedUser.equals(job.getPostedBy())) { %>
+                    <td>
+                        <a href="editJob?id=<%= job.getId() %>">Edit</a>
+                    </td>
+                <% } %>
             </tr>
         <%
                 }
             } else {
         %>
             <tr>
-                <td colspan="4" style="text-align:center;">
+                <td colspan="8" style="text-align:center;">
                     No jobs available
                 </td>
             </tr>
         <%
             }
         %>
-
         </tbody>
     </table>
 

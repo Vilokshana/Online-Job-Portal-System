@@ -3,7 +3,7 @@ package com.jobportal.dao;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-public class DBConnection {
+public  class DBConnection {
 
     static {
         try {

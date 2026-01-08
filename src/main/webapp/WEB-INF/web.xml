@@ -48,6 +48,27 @@
 </servlet-mapping>
     
     
+     <!-- Edit Job Servlet -->
+    <servlet>
+        <servlet-name>EditJobServlet</servlet-name>
+        <servlet-class>com.jobportal.controller.EditJobServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>EditJobServlet</servlet-name>
+        <url-pattern>/editJob</url-pattern>
+    </servlet-mapping>
+
+    <!-- Update Job Servlet -->
+    <servlet>
+        <servlet-name>UpdateJobServlet</servlet-name>
+        <servlet-class>com.jobportal.controller.UpdateJobServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>UpdateJobServlet</servlet-name>
+        <url-pattern>/updateJob</url-pattern>
+    </servlet-mapping>
     
 
 </web-app>
